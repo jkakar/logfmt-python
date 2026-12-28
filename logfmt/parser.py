@@ -33,7 +33,7 @@ def parse_line(line):
                 output["".join(key).strip()] = True
             continue
         if state == EQUAL:
-            if c > ' ' and c != '"' and c != '=':
+            if c > ' ' and c != '"':
                 value = (c,)
                 state = IVALUE
             elif c == '"':
@@ -46,7 +46,7 @@ def parse_line(line):
                 output["".join(key).strip()] = "".join(value) or True
             continue
         if state == IVALUE:
-            if not (c > ' ' and c != '"' and c != '='):
+            if c <= ' ' or c == '"':
                 output["".join(key).strip()] = "".join(value)
                 state = GARBAGE
             else:

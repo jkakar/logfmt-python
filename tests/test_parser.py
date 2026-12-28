@@ -28,6 +28,11 @@ class ParserTestCase(TestCase):
         data = parse_line("key=value")
         self.assertEqual(data, {'key': "value"})
 
+    def test_equals_in_unquoted_values(self):
+        self.assertEqual(parse_line("foo=bar=bat"), {'foo': 'bar=bat'})
+        self.assertEqual(parse_line("a== b=xyz== flag"),
+                         {'a': '=', 'b': 'xyz==', 'flag': True})
+
     def test_pairs(self):
         data = parse_line("key1=value1 key2=value2")
         self.assertEqual(data, {'key1': "value1", 'key2': "value2"})
